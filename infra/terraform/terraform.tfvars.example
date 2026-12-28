@@ -1,0 +1,8 @@
+# Replace all placeholders with approved resources; no secrets in this file.
+aws_region                    = "<approved-region>"
+vpc_id                        = "<private-vpc-id>"
+private_db_subnet_ids         = ["<private-subnet-a>", "<private-subnet-b>"]
+application_security_group_id = "<app-security-group-id>"
+kms_key_arn                   = "<approved-key-arn>"
+db_identifier                 = "<unique-db-identifier>"
+final_snapshot_identifier     = "<unique-final-snapshot>"

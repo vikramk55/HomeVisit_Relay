@@ -1,0 +1,76 @@
+{
+  "dataset": "Five manually constructed fictional cases, single service day.",
+  "baseline": "First same-region roster entry, ignoring other readiness gates.",
+  "metrics": {
+    "cases": 5,
+    "correct_gate_decisions": 5,
+    "baseline_ineligible_proposals": 4,
+    "guarded_ineligible_proposals": 0
+  },
+  "rows": [
+    {
+      "case": "HV-101",
+      "scenario": "Standard home visit",
+      "expected_review": true,
+      "baseline_proposal": true,
+      "baseline_ineligible": false,
+      "guarded_proposal": true,
+      "guarded_ineligible": false,
+      "correct": true,
+      "blockers": []
+    },
+    {
+      "case": "HV-102",
+      "scenario": "Shipment delay",
+      "expected_review": false,
+      "baseline_proposal": true,
+      "baseline_ineligible": true,
+      "guarded_proposal": false,
+      "guarded_ineligible": false,
+      "correct": true,
+      "blockers": [
+        "DELIVERY_NOT_READY"
+      ]
+    },
+    {
+      "case": "HV-103",
+      "scenario": "Cold-chain exception",
+      "expected_review": false,
+      "baseline_proposal": true,
+      "baseline_ineligible": true,
+      "guarded_proposal": false,
+      "guarded_ineligible": false,
+      "correct": true,
+      "blockers": [
+        "TEMPERATURE_EXCEPTION",
+        "QUALITY_NOT_RELEASED"
+      ]
+    },
+    {
+      "case": "HV-104",
+      "scenario": "Staffing exception",
+      "expected_review": false,
+      "baseline_proposal": true,
+      "baseline_ineligible": true,
+      "guarded_proposal": false,
+      "guarded_ineligible": false,
+      "correct": true,
+      "blockers": [
+        "NO_ELIGIBLE_NURSE"
+      ]
+    },
+    {
+      "case": "HV-105",
+      "scenario": "Authorization pending",
+      "expected_review": false,
+      "baseline_proposal": true,
+      "baseline_ineligible": true,
+      "guarded_proposal": false,
+      "guarded_ineligible": false,
+      "correct": true,
+      "blockers": [
+        "AUTHORIZATION_PENDING"
+      ]
+    }
+  ]
+}

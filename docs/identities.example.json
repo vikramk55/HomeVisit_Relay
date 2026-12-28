@@ -1,0 +1,20 @@
+[
+  {
+    "subject": "<immutable-subject-from-your-identity-provider>",
+    "principal": {
+      "id": "relay-coordinator-demo",
+      "role": "coordinator",
+      "scope": null,
+      "display_name": "Fictional coordinator"
+    }
+  },
+  {
+    "subject": "<different-patient-subject>",
+    "principal": {
+      "id": "relay-patient-demo",
+      "role": "patient",
+      "scope": "HV-101",
+      "display_name": "Patient A"
+    }
+  }
+]

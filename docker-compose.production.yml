@@ -1,0 +1,54 @@
+# Restricted single-service deployment profile. External HTTPS ingress is mandatory.
+# First initialize the PostgreSQL schema via the documented migration command.
+name: homevisit-relay-protected
+services:
+  backend:
+    build:
+      context: .
+      target: backend
+    environment:
+      APP_ENV: production
+      FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:?Set exact HTTPS origin}
+      DATABASE_URL_FILE: /run/secrets/database_url
+      OIDC_ISSUER: ${OIDC_ISSUER:?Set HTTPS issuer}
+      OIDC_AUDIENCE: ${OIDC_AUDIENCE:?Set API audience}
+      OIDC_CLIENT_ID: ${OIDC_CLIENT_ID:?Set SPA client id}
+      OIDC_SCOPE: ${OIDC_SCOPE:?Set required token scope}
+      OIDC_REQUEST_SCOPE: ${OIDC_REQUEST_SCOPE:-}
+      OIDC_JWKS_FILE: /run/config/jwks.json
+      IDENTITY_FILE: /run/config/identities.json
+      AGENT_PROVIDER: mock
+    secrets:
+      - database_url
+    volumes:
+      - ${OIDC_JWKS_FILE:?Set public JWKS path}:/run/config/jwks.json:ro
+      - ${IDENTITY_FILE:?Set restricted assignment path}:/run/config/identities.json:ro
+      - ${DATABASE_CA_FILE:?Set trusted PostgreSQL CA path}:/run/config/db-ca.pem:ro
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 768m
+    cpus: 1.0
+    restart: unless-stopped
+  frontend:
+    build:
+      context: .
+      target: frontend
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ${NGINX_CONFIG_FILE:?Set hardened OIDC reverse proxy config}:/etc/nginx/nginx.conf:ro
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+    cpus: 0.5
+    restart: unless-stopped
+secrets:
+  database_url:
+    file: ${DATABASE_URL_SECRET_FILE:?Inject database secret file}

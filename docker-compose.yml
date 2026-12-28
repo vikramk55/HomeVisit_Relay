@@ -1,0 +1,38 @@
+name: homevisit-relay-local
+services:
+  backend:
+    build:
+      context: .
+      target: backend
+    environment:
+      APP_ENV: local
+      LOCAL_DATA_FILE: /app/backend/data/homevisit.db
+      AGENT_PROVIDER: mock
+      FRONTEND_ORIGIN: http://127.0.0.1:5173
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - relay-data:/app/backend/data
+    read_only: true
+    tmpfs: ["/tmp"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    mem_limit: 512m
+    cpus: 1.0
+  frontend:
+    build:
+      context: .
+      target: frontend
+    ports:
+      - "127.0.0.1:5173:8080"
+    depends_on:
+      backend:
+        condition: service_healthy
+    read_only: true
+    tmpfs: ["/tmp"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    mem_limit: 128m
+    cpus: 0.5
+volumes:
+  relay-data:

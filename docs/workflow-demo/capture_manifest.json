@@ -1,0 +1,29 @@
+{
+  "status": "complete",
+  "configured_provider": "ollama",
+  "expected_count": 20,
+  "captured_count": 20,
+  "captured": [
+    "01_hv101_coordinator_eligible_nurse_proposal.png",
+    "02_hv101_patient_approved_visit_awaiting_confirmation.png",
+    "03_hv101_patient_confirmed_visit_scheduled.png",
+    "04_hv101_field_nurse_visit_completed.png",
+    "05_hv101_coordinator_completion_audit.png",
+    "06_hv102_shipment_delay_blocked.png",
+    "07_hv102_delivery_verified_replanning.png",
+    "08_hv103_temperature_and_quality_blockers.png",
+    "09_hv103_ai_advisory_safety_gates_preserved.png",
+    "10_hv103_temperature_resolved_quality_hold.png",
+    "11_hv103_quality_released_eligible_proposal.png",
+    "12_hv104_nurse_eligibility_exclusion_evidence.png",
+    "13_hv105_authorization_pending_blocked.png",
+    "14_hv105_authorization_verified_eligible_proposal.png",
+    "15_hv103_double_booking_first_maya_draft.png",
+    "16_hv105_double_booking_second_maya_draft.png",
+    "17_hv103_approval_maya_window_reserved.png",
+    "18_hv105_stale_proposal_rejected_http_409.png",
+    "19_hv105_replanned_sam_rivera_conflict_evidence.png",
+    "20_hv105_sam_rivera_approved_awaiting_patient.png"
+  ],
+  "missing": []
+}
